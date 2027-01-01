@@ -21,6 +21,7 @@ app.use(cookieParser());
 const allowedOrigins = [
   "http://localhost:5173",
   "https://chatty-app-rho.vercel.app",
+  "https://chatty-nndb3zjsw-farah901s-projects.vercel.app",
 ];
 
 app.use(cors({
@@ -44,4 +45,5 @@ server.listen(PORT, () => {
   console.log(`ðŸš€ Server running on http://localhost:${PORT}`);
   connectDB();
 });
+
 
