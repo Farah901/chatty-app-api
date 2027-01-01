@@ -77,7 +77,13 @@ export const login = async (req, res) => {
 
 export const logout = (req, res) => {
   try {
-    res.cookie("jwt", "", { maxAge: 0 });
+    const isProduction = process.env.NODE_ENV === "production";
+    res.clearCookie("jwt", {
+      httpOnly: true,
+      sameSite: isProduction ? "none" : "lax",
+      secure: isProduction,
+      path: "/",
+    });
     res.status(200).json({ massage: "Logged out successfully" });
   } catch (error) {
     console.log("Error in logout controller", error.message);
@@ -120,3 +126,4 @@ export const checkAuth = async (req, res)=>{
     res.status(500).json({ message: "Internal Server Error" });
   }
 }
+
