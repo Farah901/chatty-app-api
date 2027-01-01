@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+﻿import mongoose from "mongoose";
 
 const messageSchema = new mongoose.Schema(
   {
@@ -12,11 +12,11 @@ const messageSchema = new mongoose.Schema(
       required: true,
       ref: "User",
     },
-    text: {
-      type: String,
-    },
-    image: {
-      type: String,
+    text: String,
+    image: String,
+    seen: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true }
